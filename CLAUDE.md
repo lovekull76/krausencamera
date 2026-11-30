@@ -547,6 +547,20 @@ why the warm-up now scales with downtime.
 > The 880 kB page is still written every sync. The batch was kept open on
 > purpose, so the test runs at full size: at one a day, a clean week would be
 > ~0.1 % by chance.
+>
+> **It held: one in the week after, and not that kind.** 2026-11-22 21:05 to
+> 11-29 06:03, 6.4 days, ~1800 points with no gap over one interval. The one
+> hang (11-29 06:03:38) was memory, and the persistent journal shows it.
+> `apt-daily-upgrade` started in the same second as a sync (systemd coalesces
+> timers that fall close), the page cache doubled as apt read its lists, 54 MB
+> went to swap within the minute and the service dropped from 39 to 10 MB
+> resident. Seven seconds later the camera timed out. It was back in 36 s,
+> and no point was lost. `apt-daily-upgrade` swapped the service out like that
+> every morning; it coincided with a sync on 11-28, 11-29 and 11-30 and hung
+> once. So the batch-size hangs are gone, and what is left is the background
+> rate, which is memory whenever the cause can be seen. `apt-daily.timer` and
+> `apt-daily-upgrade.timer` are masked since 2026-11-30 (`systemd/README.md`),
+> as was decided on 11-15 if hangs returned.
 
 ### Next
 

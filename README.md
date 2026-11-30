@@ -147,8 +147,10 @@ run on a real fermentation.
 Open:
 
 - **Occasional camera frontend timeouts.** Each recovers in about 30 s without
-  losing a point. The current suspect is the archive sync's work against the
-  NAS; a fix is under test since 2026-11-22.
+  losing a point. The daily ones went away on 2026-11-22, when the archive sync
+  stopped listing the NAS. What is left, every time the cause shows, is memory:
+  a background job pushes the camera service into swap. The worst of those jobs
+  are masked.
 - **A slow ~1 mm drift that follows the garage humidity.** A real tank, with no
   wooden rig around it, will show whether it belongs to the camera.
 

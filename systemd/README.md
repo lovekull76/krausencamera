@@ -56,6 +56,27 @@ ssh krausencamera 'sudo mv /tmp/krausencamera-wifivakt.service /etc/systemd/syst
   && sudo systemctl daemon-reload && sudo systemctl enable --now krausencamera-wifivakt'
 ```
 
+## Mask the background timers
+
+On this Pi the camera needs memory headroom more than anything else: a camera
+thread waiting on swap cannot dequeue a frame within a second, and that is a
+frontend timeout. Three stock timers pushed the service into swap:
+
+- `man-db.timer`, masked 2026-11-02, after a hang as it started.
+- `apt-daily.timer` and `apt-daily-upgrade.timer`, masked 2026-11-30.
+  `apt-daily-upgrade` reads the package lists every morning and swapped the
+  service from ~40 to ~10 MB resident each time. On 2026-11-29 it started in
+  the same second as an archive sync, and the camera hung 7 s later.
+
+`unattended-upgrades` is not installed, so nothing was being upgraded
+automatically anyway. Update by hand when servicing the unit, with the
+service stopped.
+
+```bash
+ssh krausencamera 'sudo systemctl disable --now man-db.timer apt-daily.timer apt-daily-upgrade.timer \
+  && sudo systemctl mask man-db.timer apt-daily.timer apt-daily-upgrade.timer'
+```
+
 ## What restarts what
 
 Two watchdogs, because they catch different failures:
