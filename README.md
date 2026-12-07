@@ -115,22 +115,19 @@ after three missed intervals, and heights are empty unless the point is valid.
 
 ## Setting one up
 
+[`setup/README.md`](setup/README.md) goes from a blank SD card to krausen
+height in Home Assistant, and `setup/install.sh` does the installing over SSH:
+packages, the 1-Wire bus, the code, the calibration, the services, the NAS
+mount and the masked timers. It can be run again at any time and only changes
+what differs.
+
 Everything goes through an SSH alias, `krausencamera`, so the commands work
 whatever address the Pi has. Site-specific addresses belong in a gitignored
-`LOCAL.md`, never in the repository.
+`LOCAL.md`, never in the repository. Never use `rsync --delete` into the Pi's
+folder: it also holds files that exist only there, such as credentials, the
+zero, the calibration in use and every measurement.
 
-```bash
-sudo apt update && sudo apt install -y python3-picamera2   # on the Pi; apt, not pip
-rsync -avz --exclude '.git' --exclude '__pycache__' ./src/ krausencamera:~/krausencamera/
-```
-
-Never use `rsync --delete` here. The Pi's folder also holds files that exist
-only there: credentials, the zero, the calibration in use and every
-measurement.
-
-The service, the archive timer, the WiFi watchdog and the persistent journal
-are all installed from [`systemd/`](systemd/README.md). Two files have to be
-supplied per unit:
+Two files have to be supplied per unit:
 
 - **`mqtt.json`**, the broker and its credentials, from
   [`src/mqtt.example.json`](src/mqtt.example.json). It stays on the Pi.
