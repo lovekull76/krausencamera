@@ -4,10 +4,29 @@ From a blank SD card to krausen height in Home Assistant, for a unit that
 arrives built and calibrated: the housing with the camera, the Pi and the
 lamp, on its own lid and sight glass.
 
-**Do not open the housing.** The calibration belongs to this camera module as
-it sits against the aluminium plate. Taking it apart means a new calibration
-on the stage, which only the original rig can do. The lid and sight glass come
-with it, so nothing in the optical path changes.
+**The calibration belongs to this camera module as it sits against the
+aluminium plate**, so that stack must not move. Taking it apart means a new
+calibration on the stage, which only the original rig can do. The lid and
+sight glass come with the unit, so nothing in the optical path changes.
+
+The housing does have to be opened once, to put the SD card in the Pi. It is
+two halves, and opening it is safe as long as nothing in the camera's stack
+moves:
+
+- **Lift off the half with the ventilation grille.** The Pi, the aluminium
+  plate, the camera, the insulation between camera and Pi, and the camera
+  ribbon all stay in the other half. The plate and the insulation are glued
+  there so that they cannot come with the lid half.
+- **Leave the ribbon alone.** It runs inside the half that stays, so it never
+  needs handling. Mind it while the card goes in, so it is not pushed or
+  pulled out of place.
+- **Do not touch the camera module or the plate**, and do not loosen anything
+  that holds the module against the plate.
+- **Close it the same way.** Put the grille half back without force, and do
+  not tighten the screws harder than they were.
+
+After a first power-up the camera may hang a few times in the first days while
+connectors settle through a thermal cycle. Each recovers by itself.
 
 ## What you need
 
@@ -109,7 +128,9 @@ The live view is at `http://krausencamera/`, from any browser on the network.
 1. **Fit the lid and power up well before you need a reading.** After every
    start the camera warms up for up to 75 minutes, and *Status* says
    `warming up`. A cold camera reads up to 10 mm wrong, so a zero taken during
-   the warm-up is off by that much.
+   the warm-up is off by that much. If you can, put the camera on the lid
+   several hours ahead: after the housing had been lifted and set back on the
+   sight glass, the reading crept 1.4 mm over eleven hours before it settled.
 2. **Press *Start new batch*.** It opens a new folder, and it clears the zero.
 3. **Fill.** The zero has to lie inside the calibration, which runs to
    158 mm below the lid's underside. **105 to 130 mm is best**: the model fits
@@ -121,7 +142,8 @@ The live view is at `http://krausencamera/`, from any browser on the network.
 4. **Press *Set zero at fill level* once *Status* is `ok`.** The zero needs a
    few bubbles or a little foam to focus on. A glassy surface reads `no focus`
    and gives no value, so wait for the first bubbles. You can zero again later,
-   for example after pitching. Every zero is logged.
+   for example after pitching, or a few hours on if the camera went on the lid
+   just before filling. Every zero is logged.
 5. **Watch.** Krausen is measured from the zero up to about 25 mm below the lid,
    so ~95 mm of foam. Nearer than that the lens runs into its end stop, and
    *In the neck* switches on: it means a blow-off is close, and that warning
@@ -136,6 +158,9 @@ a film.
 
 - **Do not touch the USB port while the service runs.** A replugged cable once
   hung the camera.
+- **Do not knock the housing during a batch.** It rests on the sight glass
+  under its own weight, unclamped, and once moved it takes hours to settle
+  again (see *A batch*, step 1).
 - **Stop the service before updating**, then update by hand:
   `sudo systemctl stop krausencamera && sudo apt update && sudo apt full-upgrade`.
   Automatic updates are off on purpose: the package lists push the camera
